@@ -327,7 +327,11 @@
             const select = document.getElementById('dniColumnSelect');
             select.innerHTML = '';
             let found = false;
-            headers.forEach(h => {
+            
+            // Limitamos a las primeras 8 columnas (Indices 0 a 7 -> A a H)
+            const limitedHeaders = headers.slice(0, 8);
+
+            limitedHeaders.forEach(h => {
                 const opt = document.createElement('option');
                 opt.value = h;
                 opt.text = h;
